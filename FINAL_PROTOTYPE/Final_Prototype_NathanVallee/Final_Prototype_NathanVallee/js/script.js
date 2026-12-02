@@ -18,21 +18,21 @@ if(!done){
 points.forEach(point=>{
     point.update();
     point.draw();
-    if(point.rad<0){
-        done=true;
-    }
-});
+    if (points.every(point => point.rad <= 0)) {
+  done = true;
+}
+    });
 }
  }
  function mouseReleased(){
 createBurst();
 }
 function createBurst(){
-    background(220);
+
     done=false;
 points=[];
 for(let i=0;i<num;i++){
-    points.push(new Point(width/2,height/2,random(TAU), startRad));
+points.push(new Point(mouseX, mouseY, random(TAU), startRad));
 
 }
 }
