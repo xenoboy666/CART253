@@ -17,10 +17,16 @@ const speed=0.3;
 //variables finished burst
 let done=false;
 
+//burst sound variable
+let burstSound; 
+//uploads the sound file
+function preload()  {
+    burstSound=loadSound('assets/sounds/girtty-explosion_155bpm.wav');
+}
 //setup function
 function setup() {
 createCanvas(1000, 1000);
-background(220);
+background(100,100,100);
 createBurst();
 }
 
@@ -102,9 +108,14 @@ function moveSnail() {
     snail.x = constrain(snail.x, 20, width - 20);
     snail.y = constrain(snail.y, 20, height - 20);
 }
-//action when mouse is released to create a burst of particles
+//action when mouse is released to create a burst of particles and plays sound effect
  function mouseReleased(){
+    //burst
 createBurst();
+    //sound effect
+burstSound.play();
+    //sound effect volume
+burstSound.setVolume(0.3);
 }
 //function to create a burst of particles
 function createBurst(){
