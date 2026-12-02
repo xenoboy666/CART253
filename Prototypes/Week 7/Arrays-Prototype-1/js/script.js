@@ -27,9 +27,7 @@ let apple = {
     size:20
 };
 
-/**
- * OOPS I DIDN'T DESCRIBE WHAT MY DRAW DOES!
-*/
+
 function draw() {
 //background 
 background(0, 180, 0);
