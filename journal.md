@@ -17,3 +17,8 @@ Due to my schedule, I couldn’t work on this class during my reading week makin
 
 entry 6: 29th of october 2026
 This week, I was mainly fascinated with the idea of making games with the possibilities of functions. They are incredibly useful for making links between functions thus resulting in complex reactions or events. In all of them I used the mouse position for movement as I think it was the most fluid way of making my ideas. The first prototype is simple by being an avoid the bullet type of game. The second gives the purpose of blocking the way of a fugitive by pulling down the jail door. And the last sees eggs falling and turn into chicks if the basket touches them. The functions were use mostly for collisions effects such as for game over screens and shape transforming. I used the same logic that we learn in class during practice and the challenge with the exception of the “CheckOverlap” so I used different technics for the same effect.  
+
+entry 7: Final Prototype#1_1st of december
+While storming for some ideas, I grew inspiration with the idea of making some kind of living organism with the code. Although complex and far out of my comfort zone, I imagined a system of roots and funguses appearing on the screen. I want it to be partially interactive but mostly interesting to look at. With this idea, I wanted to push myself in my research and started by following the code given by Barney Codes: https://www.youtube.com/watch?v=cHlhdhZuZuc. 
+
+entry 8: Final Prototype#2_1st of december
