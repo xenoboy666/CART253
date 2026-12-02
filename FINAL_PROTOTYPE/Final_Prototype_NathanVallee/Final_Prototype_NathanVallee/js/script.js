@@ -19,22 +19,30 @@ let done=false;
 
 //burst sound variable
 let burstSound; 
-//uploads the sound file
+//ambient sound variable
+let ambientSound;
+//uploads the sound files
 function preload()  {
     burstSound=loadSound('assets/sounds/girtty-explosion_155bpm.wav');
+    ambientSound=loadSound('assets/sounds/rumor-sound-slime-noise_113bpm.wav');
+
 }
 //setup function
 function setup() {
 createCanvas(1000, 1000);
 background(100,100,100);
 createBurst();
+//call ambient sound to loop
+ambientSound.setVolume(0.2);
+ambientSound.loop();
+
 }
 
 
 //function draw
 function draw() {
     // Slowly erase previous frames (transparent gray layer) 
-    background(220, 10);
+    background(300, 20);
   //active burst check  
 if(!done){
   //animation array calculation
