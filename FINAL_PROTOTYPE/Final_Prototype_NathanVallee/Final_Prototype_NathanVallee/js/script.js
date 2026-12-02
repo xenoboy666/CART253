@@ -16,7 +16,10 @@ const startRad=30;
 const speed=0.3;
 //variables finished burst
 let done=false;
-
+// slime mold array
+let fungus = [];
+// number of slime mold organisms
+const numFungus = 20;
 //burst sound variable
 let burstSound; 
 //ambient sound variable
@@ -30,19 +33,34 @@ function preload()  {
 //setup function
 function setup() {
 createCanvas(1000, 1000);
-background(100,100,100);
+background(random(100),random(100),random(100));
 createBurst();
+
 //call ambient sound to loop
 ambientSound.setVolume(0.2);
 ambientSound.loop();
 
+// create fungus in random positions
+for (let i = 0; i < numFungus; i++) {
+    fungus.push(new Fungus(
+        random(width),
+        random(height)
+    ));
+}
 }
 
 
 //function draw
 function draw() {
-    // Slowly erase previous frames (transparent gray layer) 
-    background(300, 20);
+     // Slowly erase previous frames (transparent gray layer) 
+    background(random(100),10);
+
+     // fungus grows in background
+    fungus.forEach(f => {
+        f.grow();
+        f.draw();
+    });
+
   //active burst check  
 if(!done){
   //animation array calculation
@@ -58,7 +76,10 @@ points.forEach(point=>{
 //call snail functions
 moveSnail();
 drawSnail();
+
+
  }
+
 //draw snail function
  function drawSnail() {
     push();
@@ -175,3 +196,103 @@ draw(){
     circle(this.x,this.y,this.rad*2);
 }
 }
+class Fungus {
+
+    constructor(x, y) {
+        this.x = x;
+        this.y = y;
+
+        // starting branches
+        this.branches = [];
+
+        // create 3 starting directions
+        for (let i = 0; i < 3; i++) {
+            this.branches.push({
+                x: x,
+                y: y,
+                angle: random(TAU),
+                oldX: x,
+                oldY: y
+            });
+        }
+
+        // slime mold color
+        this.slimeColor = color(
+            random(255),
+            random(255),
+            random(255)
+        );
+
+        this.maxBranches = 30;
+    }
+
+    // grow slime mold continuously
+    grow() {
+
+        let total = this.branches.length;
+
+        for (let i = 0; i < total; i++) {
+
+            let branch = this.branches[i];
+
+            // change direction slightly
+            branch.angle += random(-0.15, 0.15);
+
+            // remember old position
+            let oldX = branch.x;
+            let oldY = branch.y;
+
+            // move branch slowly
+            branch.x += cos(branch.angle) * 0.5;
+            branch.y += sin(branch.angle) * 0.5;
+
+            // keep inside canvas
+            branch.x = constrain(branch.x, 0, width);
+            branch.y = constrain(branch.y, 0, height);
+
+            // create new branches occasionally
+            if (
+                random() < 0.003 &&
+                this.branches.length < this.maxBranches
+            ) {
+
+                this.branches.push({
+                    x: branch.x,
+                    y: branch.y,
+                    angle: branch.angle + random(-1, 1),
+                    oldX: branch.x,
+                    oldY: branch.y
+                });
+            }
+
+            // save previous position
+            branch.oldX = oldX;
+            branch.oldY = oldY;
+        }
+    }
+
+    // draw slime mold
+    draw() {
+
+        push();
+
+        stroke(this.slimeColor);
+        strokeWeight(2);
+        noFill();
+
+        this.branches.forEach(branch => {
+
+            line(
+                branch.oldX,
+                branch.oldY,
+                branch.x,
+                branch.y
+            );
+
+        });
+
+        pop();
+    }
+}
+
+ 
