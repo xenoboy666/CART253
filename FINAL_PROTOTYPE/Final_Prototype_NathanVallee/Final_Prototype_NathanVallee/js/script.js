@@ -16,9 +16,9 @@ const startRad=30;
 const speed=0.3;
 //variables finished burst
 let done=false;
-// slime mold array
+// fungus array
 let fungus = [];
-// number of slime mold organisms
+// number of fungus organisms
 const numFungus = 20;
 //burst sound variable
 let burstSound; 
@@ -33,7 +33,7 @@ function preload()  {
 //setup function
 function setup() {
 createCanvas(1000, 1000);
-background(random(100),random(100),random(100));
+background(random(255),random(255),random(255));
 createBurst();
 
 //call ambient sound to loop
@@ -53,7 +53,7 @@ for (let i = 0; i < numFungus; i++) {
 //function draw
 function draw() {
      // Slowly erase previous frames (transparent gray layer) 
-    background(random(100),10);
+    background(random(255), 2);
 
      // fungus grows in background
     fungus.forEach(f => {
@@ -216,8 +216,8 @@ class Fungus {
             });
         }
 
-        // slime mold color
-        this.slimeColor = color(
+        // fungus color
+        this.fungusColor = color(
             random(255),
             random(255),
             random(255)
@@ -226,7 +226,7 @@ class Fungus {
         this.maxBranches = 30;
     }
 
-    // grow slime mold continuously
+    // grow fungus continuously
     grow() {
 
         let total = this.branches.length;
@@ -271,12 +271,12 @@ class Fungus {
         }
     }
 
-    // draw slime mold
+    // draw fungus branches on canvas
     draw() {
 
         push();
 
-        stroke(this.slimeColor);
+        stroke(this.fungusColor);
         strokeWeight(2);
         noFill();
 
