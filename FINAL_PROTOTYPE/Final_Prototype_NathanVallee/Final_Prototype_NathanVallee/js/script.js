@@ -27,17 +27,20 @@ createBurst();
 
 //function draw
 function draw() {
+    // Slowly erase previous frames (transparent gray layer) 
+    background(220, 10);
   //active burst check  
 if(!done){
   //animation array calculation
 points.forEach(point=>{
     point.update();
     point.draw();
+     });
     if (points.every(point => point.rad <= 0)) {
   done = true;
 }
-    });
-}
+    }
+
 //call snail functions
 moveSnail();
 drawSnail();
@@ -55,6 +58,7 @@ if (frameCount % 20 < 10) {
 }
     //snail body
      ellipse(15, 15, 15, 15);
+pop();
 }
 //snail movement function
 function moveSnail() {
@@ -134,7 +138,7 @@ update(){
     this.x+=cos(this.ang)*this.rad*speed;
     this.y+=sin(this.ang)*this.rad*speed;
      //particles fade out
-    this.alpha -= 3;
+    this.alpha = max(0, this.alpha - 1);
 }
 //appearance of particles on canvas
 draw(){
@@ -147,6 +151,7 @@ draw(){
     //particles color
     col.setAlpha(this.alpha);
     fill(col); 
+    noStroke();
     //draw the circles
     circle(this.x,this.y,this.rad*2);
 }
