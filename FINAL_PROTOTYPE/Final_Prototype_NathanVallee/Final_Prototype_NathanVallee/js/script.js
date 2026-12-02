@@ -1,20 +1,35 @@
-
+//snail variable
+let snail = {
+    x: 500,
+    y: 500,
+    speed: 2,
+    size: 40,
+    angle: 0
+};
+//points array
 let points=[];
-
+//numbers of particles
 const num=15;
+//starting radius of particles
 const startRad=30;
-
+//particle movement 
 const speed=0.3;
-
+//variables finished burst
 let done=false;
 
+//setup function
 function setup() {
 createCanvas(1000, 1000);
 background(220);
 createBurst();
 }
+
+
+//function draw
 function draw() {
+  //active burst check  
 if(!done){
+  //animation array calculation
 points.forEach(point=>{
     point.update();
     point.draw();
@@ -23,40 +38,116 @@ points.forEach(point=>{
 }
     });
 }
+//call snail functions
+moveSnail();
+drawSnail();
  }
+//draw snail function
+ function drawSnail() {
+    push();
+    translate(snail.x, snail.y);
+    noStroke();
+//snail blinking effect
+if (frameCount % 20 < 10) {
+    fill(255); // White
+} else {
+    fill(0);   // Black
+}
+    //snail body
+     ellipse(15, 15, 15, 15);
+}
+//snail movement function
+function moveSnail() {
+    //snail avoidance variables
+    let avoidX = 0;
+    let avoidY = 0;
+
+    // Check every particle in relation with point array
+    points.forEach(point => {
+        //if particles still active
+        if (point.rad > 0) {
+            //distance between snail and particle calculator
+            let d = dist(snail.x, snail.y, point.x, point.y);
+
+            // Detecting nearby particles(less than 150 pixels away) 
+            if (d < 150) {
+
+                // detector for snail if roots are near 
+                avoidX += snail.x - point.x;
+                avoidY += snail.y - point.y;
+            }
+        }
+    });
+
+    // escaping snail movement if particles are nearby(snails turns the opposite way)
+    if (avoidX !== 0 || avoidY !== 0) {
+
+        snail.angle = atan2(avoidY, avoidX);
+
+    } else {
+
+        // neutral random movement if no particles are nearby
+        snail.angle += random(-0.05, 0.05);
+    }
+
+    // Move snail
+    snail.x += cos(snail.angle) * snail.speed;
+    snail.y += sin(snail.angle) * snail.speed;
+
+    // limit to snail movement to stay within canvas boundaries
+    snail.x = constrain(snail.x, 20, width - 20);
+    snail.y = constrain(snail.y, 20, height - 20);
+}
+//action when mouse is released to create a burst of particles
  function mouseReleased(){
 createBurst();
 }
+//function to create a burst of particles
 function createBurst(){
-
+    //reset variables for new burst
     done=false;
+    //resets the array of points for new burst
 points=[];
+    //repeats particle creation for the number of particles specified
 for(let i=0;i<num;i++){
+    //adding new particles to array(with random direction and starting radius)
 points.push(new Point(mouseX, mouseY, random(TAU), startRad));
 
 }
 }
-
+//particle class for the burst of particles
 class Point{
+    //particles properties 
 constructor(x,y,ang,rad){
     this.x = x;
     this.y = y;
     this.ang = ang;
     this.rad = rad;
-}  
+    //particles start visible 
+    this.alpha = 255;
+} 
+//particles updating ech frame  
 update(){
     this.rad-=0.5;
     this.ang+=random(-PI/6,PI/6);
 
     this.x+=cos(this.ang)*this.rad*speed;
     this.y+=sin(this.ang)*this.rad*speed;
+     //particles fade out
+    this.alpha -= 3;
 }
+//appearance of particles on canvas
 draw(){
+    //generates random colors for the particles
     const startColor=color(random(255),random(255),random(255));
+    //blends the start and end colors of the particles to create a gradient effect
     const endColor=color(random(255),random(255),random(255));
-    
+    //Convert radius from value 0 and 1
     const col=lerpColor(startColor,endColor,map(this.rad,startRad,0,0,1));
-fill(col); 
+    //particles color
+    col.setAlpha(this.alpha);
+    fill(col); 
+    //draw the circles
     circle(this.x,this.y,this.rad*2);
 }
 }
